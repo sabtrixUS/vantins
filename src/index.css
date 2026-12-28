@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Consistent, accessible focus ring across interactive elements */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-surface;
+    border-radius: 0.375rem;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Subtle top-to-bottom gradient used behind hero + CTA blocks */
+  .bg-brand-radial {
+    background-image: radial-gradient(
+        1200px 600px at 80% -10%,
+        rgba(44, 160, 28, 0.14),
+        transparent 60%
+      ),
+      radial-gradient(900px 500px at 0% 0%, rgba(52, 181, 40, 0.1), transparent 55%);
+  }
+
+  /* Black hero with a soft amber→orange glow */
+  .bg-hero-dark {
+    background-color: #000;
+    background-image: radial-gradient(
+        900px 480px at 50% -8%,
+        rgba(245, 158, 11, 0.20),
+        transparent 60%
+      ),
+      radial-gradient(760px 420px at 50% 118%, rgba(194, 65, 12, 0.16), transparent 60%);
+  }
+
+  /* Amber→dark-orange text gradient for the hero word and stat numbers */
+  .text-gradient-qb {
+    background-image: linear-gradient(100deg, #fbbf24 0%, #f59e0b 45%, #c2410c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* The amber→orange divider bar under the final CTA */
+  .bg-gradient-bar {
+    background-image: linear-gradient(90deg, #fbbf24 0%, #f59e0b 50%, #c2410c 100%);
+  }
+
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+}

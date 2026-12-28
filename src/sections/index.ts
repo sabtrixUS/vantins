@@ -1,0 +1,9 @@
+export { Hero } from './Hero';
+export { HighlightBand } from './HighlightBand';
+export { Features } from './Features';
+export { ProductShowcase } from './ProductShowcase';
+export { Stats } from './Stats';
+export { Testimonials } from './Testimonials';
+export { Pricing } from './Pricing';
+export { Faq } from './Faq';
+export { CtaBanner } from './CtaBanner';
