@@ -8,7 +8,7 @@ Use a **Node.js Web App**, not the Advanced → Git PHP/HTML deployment. Copying
 - Framework preset: Next.js (full stack)
 - Runtime: Node.js 22 (22.12+), or 24 if supported
 - Package manager: npm (`npm ci`)
-- Build: `npm run build` (`next build`)
+- Build: `npm run build` (`next build --webpack`)
 - Output directory: `.next` if requested by Hostinger
 - Start: `npm start` (`next start`); use the port assigned by the platform
 
@@ -19,3 +19,5 @@ The original Sites build remains available as `npm run build:sites`; the origina
 Test on the temporary Node.js app URL first. Verify home, `/campaign`, `/application`, `/get-quote`, `/trucking/registro`, `/payment`, `/api/payments/config`, images and videos. Then move the custom domain after checking DNS, SSL, CRM webhook and payments. Never commit `.env` or any production credentials.
 
 Initialize and verify the database from the deployed Node.js environment with `npm run db:init`, or import `db/mysql-schema.sql` into the Vantins database in phpMyAdmin. The script creates missing tables without dropping existing data. Do not run it against an unrelated database.
+
+If a previous deployment used Next.js Turbopack and failed during CSS or resource processing, redeploy the current main branch with `npm run build`. The package now selects Webpack and uses one static-generation worker; no page, style, asset or API is removed.
