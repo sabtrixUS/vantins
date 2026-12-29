@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { CampaignPage } from '@/campaign/CampaignPage';
 
-const siteUrl = 'https://vantins-website.diego681936.chatgpt.site';
+const siteUrl = 'https://www.vantins.com';
 
 export const metadata: Metadata = {
   title: 'Compare Truck Insurance Before Renewal | Vantins',

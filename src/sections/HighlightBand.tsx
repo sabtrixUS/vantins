@@ -32,7 +32,7 @@ export function HighlightBand() {
             className="relative min-h-[360px] overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)]"
           >
             <img
-              src={`${import.meta.env.BASE_URL}driver.jpg`}
+              src={`/driver.jpg`}
               alt="Professional truck driver"
               className="absolute inset-0 h-full w-full -scale-x-100 object-cover object-center"
             />
@@ -62,7 +62,7 @@ export function HighlightBand() {
             className="relative min-h-[360px] overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)]"
           >
             <img
-              src={`${import.meta.env.BASE_URL}trucker.jpg`}
+              src={`/trucker.jpg`}
               alt="Insurance professional"
               className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
             />

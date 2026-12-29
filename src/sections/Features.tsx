@@ -69,7 +69,7 @@ function FeatureCard({
       {/* Real coverage photo with descriptive SEO and accessibility text. */}
       {image && (
         <img
-          src={`${import.meta.env.BASE_URL}${image}`}
+          src={`/${image}`}
           alt={imageAlt}
           loading="lazy"
           decoding="async"

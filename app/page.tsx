@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HomePage } from "@/HomePage";
 
-const siteUrl = "https://vantins-website.diego681936.chatgpt.site";
+const siteUrl = "https://www.vantins.com";
 
 export const metadata: Metadata = {
   title: "Commercial Truck Insurance for Owner-Operators & Fleets | Vantins",

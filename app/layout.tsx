@@ -5,7 +5,7 @@ import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import "../src/index.css";
 
-const siteUrl = "https://vantins-website.diego681936.chatgpt.site";
+const siteUrl = "https://www.vantins.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
