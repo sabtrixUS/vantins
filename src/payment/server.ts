@@ -1,4 +1,5 @@
 import { postgresDB, type PaymentDB } from './postgres';
+import { mysqlDB, mysqlOptions } from './mysql';
 import { PAYMENT_TYPES, money, type Payer } from './shared';
 export { PAYMENT_TYPES, money, type Payer } from './shared';
 
@@ -21,7 +22,14 @@ export type PaymentEnv = {
 
 export function config(): PaymentEnv {
   const values = process.env as PaymentEnv;
-  return { ...values, DB: values.DATABASE_URL ? postgresDB(values.DATABASE_URL) : undefined };
+  let DB: PaymentDB | undefined;
+  try {
+    const options = mysqlOptions(process.env);
+    if (options) DB = mysqlDB(options);
+    else if (/^postgres(?:ql)?:\/\//i.test(values.DATABASE_URL || '')) DB = postgresDB(values.DATABASE_URL!);
+  } catch { /* Invalid database configuration keeps payments unavailable without exposing credentials. */ }
+  return { ...values, DB };
+
 }
 
 export function ready(e: PaymentEnv): boolean {

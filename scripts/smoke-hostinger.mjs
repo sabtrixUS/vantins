@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const port = process.env.SMOKE_PORT || '4312';
 const base = `http://127.0.0.1:${port}`;
 // No live credentials or external notifications during smoke checks.
-const env = { ...process.env, NEXT_TELEMETRY_DISABLED: '1', GHL_TRUCKING_WEBHOOK_URL: '', DATABASE_URL: '', STRIPE_SECRET_KEY: '', STRIPE_PUBLISHABLE_KEY: '', STRIPE_WEBHOOK_SECRET: '', PAYMENT_CHECKOUT_ENABLED: 'false', PAYMENT_AUTHORIZATION_APPROVED: 'false' };
+const env = { ...process.env, NEXT_TELEMETRY_DISABLED: '1', GHL_TRUCKING_WEBHOOK_URL: '', DATABASE_URL: '', DB_HOST: '', DB_NAME: '', DB_USER: '', DB_PASSWORD: '', STRIPE_SECRET_KEY: '', STRIPE_PUBLISHABLE_KEY: '', STRIPE_WEBHOOK_SECRET: '', PAYMENT_CHECKOUT_ENABLED: 'false', PAYMENT_AUTHORIZATION_APPROVED: 'false' };
 const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', port], { env, stdio: 'inherit' });
 const pages = ['/', '/about-us', '/application', '/campaign', '/get-quote', '/help-support', '/payment', '/payment/result', '/privacy-policy', '/services', '/terms-and-conditions', '/terms-of-payment', '/truck-services', '/trucking/registro'];
 const assets = ['/favicon.svg', '/driver.jpg', '/trucker.jpg', '/assets/hero-truck-aerial.mp4', '/sitemap.xml', '/robots.txt'];
